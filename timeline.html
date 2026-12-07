@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我们的时间线</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div class="hearts-bg"></div>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="index.html">我们的专属小站</a>
+      <button class="nav-toggle" aria-label="菜单">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="timeline.html">时间线</a></li>
+        <li><a href="map.html">地图</a></li>
+        <li><a href="album.html">相册</a></li>
+        <li><a href="letter.html">情书</a></li>
+        <li><a href="diary.html">日记</a></li>
+        <li><a href="wishes.html">愿望</a></li>
+        <li><a href="candles.html">蜡烛</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>关于我们</h1>
+      <p class="sub">把我们的故事，一点一点写进时光里</p>
+    </div>
+
+    <div class="timeline" id="timeline"></div>
+  </main>
+
+  <footer class="footer">用心为 <span class="names" id="foot-names">阿明 & 小美</span> 打造的小站 💗</footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/supabase-sdk.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>编辑小站</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <style>
+    .admin-card { background:#fffdfb; border-radius:18px; box-shadow:0 10px 30px rgba(232,74,122,.12); padding:24px 28px; margin:0 auto 22px; max-width:720px; position:relative; z-index:1; }
+    .admin-card h2 { font-family:"Noto Serif SC","STSong",serif; color:#e84a7a; font-size:1.15rem; margin-bottom:16px; }
+    .admin-row { margin-bottom:12px; }
+    .admin-row label { display:block; font-size:.9rem; color:#8a6b78; margin-bottom:4px; }
+    .admin-row input, .admin-row textarea { width:100%; padding:10px 12px; border:1.5px solid #ffd6e6; border-radius:10px; font-size:.95rem; color:#5a3d4a; background:#fff; font-family:inherit; }
+    .admin-row input:focus, .admin-row textarea:focus { outline:none; border-color:#ff8fab; }
+    .admin-btn { padding:10px 22px; border-radius:999px; border:none; background:linear-gradient(135deg,#ff6b9d,#e84a7a); color:#fff; font-weight:600; cursor:pointer; }
+    .admin-btn:hover { opacity:.9; }
+    .admin-status { margin-top:10px; font-size:.9rem; color:#8a6b78; min-height:1.2em; }
+    .photo-list { display:flex; flex-wrap:wrap; gap:12px; margin-top:14px; }
+    .photo-item { position:relative; }
+    .photo-item img { width:100px; height:100px; object-fit:cover; border-radius:10px; }
+    .photo-item button { position:absolute; top:-6px; right:-6px; width:24px; height:24px; border-radius:50%; border:none; background:#e84a7a; color:#fff; cursor:pointer; font-size:.8rem; }
+    .flex2 { display:flex; gap:12px; }
+    .flex2 > div { flex:1; }
+  </style>
+</head>
+<body>
+  <div class="hearts-bg"></div>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="index.html">我们的专属小站</a>
+      <button class="nav-toggle" aria-label="菜单">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="timeline.html">时间线</a></li>
+        <li><a href="map.html">地图</a></li>
+        <li><a href="album.html">相册</a></li>
+        <li><a href="letter.html">情书</a></li>
+        <li><a href="diary.html">日记</a></li>
+        <li><a href="wishes.html">愿望</a></li>
+        <li><a href="candles.html">蜡烛</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>编辑我的小站</h1>
+      <p class="sub">改完点保存，两个人刷新后看到的是同一份内容 ✏️</p>
+    </div>
+
+    <section class="admin-card">
+      <h2>① 基本信息</h2>
+      <div class="admin-row"><label>网站标题</label><input id="f-title"></div>
+      <div class="admin-row"><label>首页宣言</label><input id="f-slogan"></div>
+      <div class="flex2">
+        <div class="admin-row"><label>你的昵称</label><input id="f-me"></div>
+        <div class="admin-row"><label>对方昵称</label><input id="f-you"></div>
+      </div>
+      <div class="admin-row"><label>在一起的日子（格式 2026-07-24）</label><input id="f-start"></div>
+      <button class="admin-btn" id="save-basic">保存基本信息</button>
+      <div class="admin-status" id="status-basic"></div>
+    </section>
+
+    <section class="admin-card">
+      <h2>② 上传照片</h2>
+      <div class="admin-row"><label>选择照片（JPG/PNG）</label><input type="file" id="f-photo" accept="image/*"></div>
+      <div class="admin-row"><label>照片说明（可选）</label><input id="f-caption" placeholder="比如：第一次一起旅行"></div>
+      <button class="admin-btn" id="upload-btn">上传照片</button>
+      <div class="admin-status" id="status-photo"></div>
+      <div class="photo-list" id="photo-list"></div>
+    </section>
+
+    <section class="admin-card">
+      <h2>③ 添加日记</h2>
+      <div class="flex2">
+        <div class="admin-row"><label>日期</label><input id="d-date" placeholder="2026-12-24"></div>
+        <div class="admin-row"><label>心情</label><input id="d-mood" placeholder="💗" value="💗"></div>
+      </div>
+      <div class="admin-row"><label>标题</label><input id="d-title"></div>
+      <div class="admin-row"><label>正文</label><textarea id="d-text" rows="3"></textarea></div>
+      <button class="admin-btn" id="add-diary">添加日记</button>
+      <div class="admin-status" id="status-diary"></div>
+    </section>
+
+    <section class="admin-card">
+      <h2>④ 添加愿望</h2>
+      <div class="admin-row"><label>想一起做的事</label><input id="w-text" placeholder="比如：一起看一场日出"></div>
+      <button class="admin-btn" id="add-wish">添加愿望</button>
+      <div class="admin-status" id="status-wish"></div>
+    </section>
+
+    <section class="admin-card">
+      <h2>⑤ 说明</h2>
+      <p style="color:#8a6b78;font-size:.92rem;line-height:1.8;">
+        · 保存后，两个人刷新网页看到的都是同一份内容（存在你的 Supabase 云端）。<br>
+        · 第一次使用前，需要先在 Supabase 的「SQL Editor」里运行一次 <code>supabase-setup.sql</code>。<br>
+        · 如果保存/上传失败，多半是 SQL 还没运行、或照片太大（建议单张 &lt; 5MB）。
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">用心为 <span class="names" id="foot-names">大龙 & 彩彩</span> 打造的小站 💗</footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/supabase-sdk.js"></script>
+  <script src="js/supabase.js"></script>
+  <script>
+    function renderPhotos() {
+      const box = document.querySelector("#photo-list");
+      box.innerHTML = "";
+      (SITE_CONFIG.album || []).forEach(function (p) {
+        if (!p.src) return;
+        const d = document.createElement("div");
+        d.className = "photo-item";
+        d.innerHTML = '<img src="' + p.src + '">';
+        const btn = document.createElement("button");
+        btn.textContent = "✕";
+        btn.title = "删除";
+        btn.onclick = async function () {
+          if (p.id != null) { const e = await window.deletePhoto(p.id); if (e) { alert("删除失败：" + e); return; } }
+          SITE_CONFIG.album = (SITE_CONFIG.album || []).filter(function (x) { return x.src !== p.src; });
+          renderPhotos();
+        };
+        d.appendChild(btn);
+        box.appendChild(d);
+      });
+    }
+
+    window.__supabaseReady.then(function () {
+      document.querySelector("#f-title").value = SITE_CONFIG.siteTitle || "";
+      document.querySelector("#f-slogan").value = SITE_CONFIG.slogan || "";
+      document.querySelector("#f-me").value = (SITE_CONFIG.names && SITE_CONFIG.names.me) || "";
+      document.querySelector("#f-you").value = (SITE_CONFIG.names && SITE_CONFIG.names.you) || "";
+      document.querySelector("#f-start").value = SITE_CONFIG.startDate || "";
+      renderPhotos();
+    });
+
+    document.querySelector("#save-basic").onclick = async function () {
+      SITE_CONFIG.siteTitle = document.querySelector("#f-title").value.trim();
+      SITE_CONFIG.slogan = document.querySelector("#f-slogan").value.trim();
+      SITE_CONFIG.names = SITE_CONFIG.names || {};
+      SITE_CONFIG.names.me = document.querySelector("#f-me").value.trim();
+      SITE_CONFIG.names.you = document.querySelector("#f-you").value.trim();
+      SITE_CONFIG.startDate = document.querySelector("#f-start").value.trim();
+      const err = await window.saveSiteData();
+      document.querySelector("#status-basic").textContent = err ? ("保存失败：" + err) : "✅ 已保存";
+    };
+
+    document.querySelector("#upload-btn").onclick = async function () {
+      const file = document.querySelector("#f-photo").files[0];
+      const cap = document.querySelector("#f-caption").value.trim();
+      if (!file) { document.querySelector("#status-photo").textContent = "请先选择一张照片"; return; }
+      document.querySelector("#status-photo").textContent = "上传中…";
+      const r = await window.uploadPhoto(file, cap);
+      if (r.error) { document.querySelector("#status-photo").textContent = "上传失败：" + r.error; return; }
+      await window.reloadPhotos();
+      renderPhotos();
+      document.querySelector("#status-photo").textContent = "✅ 上传成功";
+      document.querySelector("#f-photo").value = "";
+      document.querySelector("#f-caption").value = "";
+    };
+
+    document.querySelector("#add-diary").onclick = async function () {
+      const date = document.querySelector("#d-date").value.trim();
+      const mood = document.querySelector("#d-mood").value.trim() || "💗";
+      const title = document.querySelector("#d-title").value.trim();
+      const text = document.querySelector("#d-text").value.trim();
+      if (!date || !title || !text) { document.querySelector("#status-diary").textContent = "日期 / 标题 / 正文都要填哦"; return; }
+      SITE_CONFIG.diary = SITE_CONFIG.diary || [];
+      SITE_CONFIG.diary.unshift({ date: date, mood: mood, title: title, text: text });
+      const err = await window.saveSiteData();
+      document.querySelector("#status-diary").textContent = err ? ("保存失败：" + err) : "✅ 已添加";
+      if (!err) { document.querySelector("#d-date").value = ""; document.querySelector("#d-title").value = ""; document.querySelector("#d-text").value = ""; }
+    };
+
+    document.querySelector("#add-wish").onclick = async function () {
+      const text = document.querySelector("#w-text").value.trim();
+      if (!text) { document.querySelector("#status-wish").textContent = "写点什么吧"; return; }
+      SITE_CONFIG.wishes = SITE_CONFIG.wishes || [];
+      SITE_CONFIG.wishes.push({ text: text, done: false });
+      const err = await window.saveSiteData();
+      document.querySelector("#status-wish").textContent = err ? ("保存失败：" + err) : "✅ 已添加";
+      if (!err) document.querySelector("#w-text").value = "";
+    };
+  </script>
+</body>
+</html>

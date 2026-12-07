@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>写给你的情书</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div class="hearts-bg"></div>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="index.html">我们的专属小站</a>
+      <button class="nav-toggle" aria-label="菜单">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="timeline.html">时间线</a></li>
+        <li><a href="map.html">地图</a></li>
+        <li><a href="album.html">相册</a></li>
+        <li><a href="letter.html">情书</a></li>
+        <li><a href="diary.html">日记</a></li>
+        <li><a href="wishes.html">愿望</a></li>
+        <li><a href="candles.html">蜡烛</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>写给你的情书</h1>
+      <p class="sub">点一下信封，拆开这封信 💌</p>
+    </div>
+
+    <div class="envelope" id="envelope">
+      <div class="env-body">
+        <span class="big">💌</span>
+        <span class="env-hint">点击打开</span>
+      </div>
+      <div class="env-flap"></div>
+    </div>
+
+    <div class="letter-paper" id="letter-paper">
+      <h2 id="letter-title">写给你的一封信</h2>
+      <div class="letter-meta">致 <span id="letter-to">小美</span> · <span id="letter-date">2025-02-14</span></div>
+      <div class="letter-body" id="letter-body"></div>
+      <div class="letter-sign">—— 你的 <span id="letter-from">阿明</span></div>
+    </div>
+  </main>
+
+  <footer class="footer">用心为 <span class="names" id="foot-names">阿明 & 小美</span> 打造的小站 💗</footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/supabase-sdk.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

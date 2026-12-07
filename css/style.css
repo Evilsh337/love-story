@@ -1,0 +1,165 @@
+/* ============================================================
+   💗 情侣网站 · 全局样式
+   ============================================================ */
+
+:root {
+  --rose: #ff6b9d;
+  --rose-deep: #e84a7a;
+  --rose-light: #ffd6e6;
+  --cream: #fff8f5;
+  --paper: #fffdfb;
+  --gold: #f7c59f;
+  --ink: #5a3d4a;
+  --ink-soft: #8a6b78;
+  --shadow: 0 10px 30px rgba(232, 74, 122, 0.12);
+  --radius: 18px;
+  --font-serif: "Noto Serif SC", "STSong", "SimSun", "Songti SC", serif;
+  --font-sans: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, var(--rose-light) 0%, transparent 60%),
+    radial-gradient(1000px 500px at 100% 0%, #ffe9d6 0%, transparent 55%),
+    var(--cream);
+  min-height: 100vh;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 顶部导航 ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(12px);
+  background: rgba(255, 248, 245, 0.85);
+  border-bottom: 1px solid rgba(232, 74, 122, 0.1);
+}
+.nav-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--rose-deep);
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+.nav-logo::before { content: "💗 "; }
+.nav-links { display: flex; gap: 4px; list-style: none; }
+.nav-links a {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: 0.92rem;
+  transition: all 0.2s;
+}
+.nav-links a:hover { color: var(--rose-deep); background: rgba(255, 107, 157, 0.08); }
+.nav-links a.active { color: #fff; background: linear-gradient(135deg, var(--rose), var(--rose-deep)); }
+.nav-toggle {
+  display: none;
+  font-size: 1.4rem;
+  background: none;
+  border: none;
+  color: var(--rose-deep);
+  cursor: pointer;
+}
+
+/* ---------- 容器 & 通用 ---------- */
+.container { max-width: 1080px; margin: 0 auto; padding: 48px 20px 80px; }
+.page-head { text-align: center; margin-bottom: 44px; }
+.page-head h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  color: var(--rose-deep);
+  letter-spacing: 2px;
+}
+.page-head .sub { margin-top: 8px; color: var(--ink-soft); }
+
+.card {
+  background: var(--paper);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px;
+}
+
+/* ---------- 飘落爱心背景 ---------- */
+.hearts-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.heart-float {
+  position: absolute;
+  bottom: -40px;
+  animation: floatUp linear infinite;
+  opacity: 0.55;
+  user-select: none;
+}
+@keyframes floatUp {
+  0%   { transform: translateY(0) translateX(0) rotate(0deg) scale(0.6); opacity: 0; }
+  10%  { opacity: 0.55; }
+  90%  { opacity: 0.4; }
+  100% { transform: translateY(-110vh) translateX(30px) rotate(360deg) scale(1); opacity: 0; }
+}
+
+/* ---------- 按钮 ---------- */
+.btn {
+  display: inline-block;
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 1px;
+  box-shadow: 0 8px 20px rgba(232, 74, 122, 0.35);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(232, 74, 122, 0.45); }
+
+/* ---------- 页脚 ---------- */
+.footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 30px 20px;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  border-top: 1px solid rgba(232, 74, 122, 0.08);
+}
+.footer .names { color: var(--rose-deep); font-weight: 600; }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 720px) {
+  .nav-toggle { display: block; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 60px; left: 0; right: 0;
+    flex-direction: column;
+    background: var(--paper);
+    padding: 10px 16px 16px;
+    box-shadow: var(--shadow);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a { border-radius: 10px; }
+}
