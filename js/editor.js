@@ -357,12 +357,20 @@
     });
   }
 
+  function schemaPaths(schema) {
+    var paths = [];
+    (schema.fields || []).forEach(function (f) { paths.push(f.key); });
+    (schema.lists || []).forEach(function (l) { paths.push(l.key); });
+    (schema.strings || []).forEach(function (l) { paths.push(l.key); });
+    return paths;
+  }
+
   async function saveAndReload(schema) {
     collectForm(schema);
     var st = $("#ed-status");
     if (st) st.textContent = "保存中…";
     if (!window.saveSiteData) { if (st) st.textContent = "✗ 没有连上 Supabase"; return; }
-    var err = await window.saveSiteData();
+    var err = await window.saveSiteData(schemaPaths(schema));
     if (err) { if (st) st.textContent = "保存失败：" + err; }
     else { if (st) st.textContent = "✅ 已保存，正在刷新…"; setTimeout(function () { location.reload(); }, 500); }
   }

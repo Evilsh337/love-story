@@ -22,6 +22,7 @@
         for (const k in data.value) {
           if (Object.prototype.hasOwnProperty.call(data.value, k)) SITE_CONFIG[k] = data.value[k];
         }
+        window.__cloudValue = JSON.stringify(data.value);
       }
     } catch (e) { console.warn("加载内容失败", e); }
 
@@ -29,6 +30,24 @@
       await window.reloadPhotos();
     } catch (e) { console.warn("加载照片失败", e); }
   })();
+
+  /* 路径读写（用于合并保存） */
+  function getPathDeep(obj, path) {
+    const parts = String(path).replace(/\[(\d+)\]/g, ".$1").split(".");
+    let o = obj;
+    for (const k of parts) { if (o == null) return undefined; o = o[k]; }
+    return o;
+  }
+  function setPathDeep(obj, path, val) {
+    const parts = String(path).replace(/\[(\d+)\]/g, ".$1").split(".");
+    let o = obj;
+    for (let i = 0; i < parts.length - 1; i++) {
+      const k = parts[i];
+      if (o[k] == null || typeof o[k] !== "object") o[k] = /^\d+$/.test(parts[i + 1]) ? [] : {};
+      o = o[k];
+    }
+    o[parts[parts.length - 1]] = val;
+  }
 
   /* 从 photos 表刷新相册（带回 id 便于删除） */
   window.reloadPhotos = async function () {
@@ -41,16 +60,42 @@
     }
   };
 
-  /* 保存全站内容到 site_content */
-  window.saveSiteData = async function () {
+  /* 保存全站内容到 site_content。paths 有值时只合并这些字段（避免覆盖对方的修改） */
+  window.saveSiteData = async function (paths) {
     if (!client) return "Supabase 未初始化";
     try {
+      let value = SITE_CONFIG;
+      if (paths && paths.length) {
+        const { data, error } = await client.from("site_content").select("value").eq("key", "main").maybeSingle();
+        const latest = (!error && data && data.value) ? data.value : {};
+        paths.forEach(function (p) {
+          const v = getPathDeep(SITE_CONFIG, p);
+          if (v !== undefined) setPathDeep(latest, p, v);
+        });
+        value = latest;
+      }
       const { error } = await client.from("site_content").upsert(
-        { key: "main", value: SITE_CONFIG, updated_at: new Date().toISOString() },
+        { key: "main", value: value, updated_at: new Date().toISOString() },
         { onConflict: "key" }
       );
-      return error ? (error.message || String(error)) : null;
+      if (error) return error.message || String(error);
+      window.__cloudValue = JSON.stringify(value);
+      return null;
     } catch (e) { return String(e); }
+  };
+
+  /* 云端变更自动刷新：别人改了内容，这边 20 秒内自动同步 */
+  window.startCloudSync = function () {
+    if (!client) return;
+    setInterval(async function () {
+      try {
+        if (document.getElementById("editor-overlay")) return;
+        const { data, error } = await client.from("site_content").select("value").eq("key", "main").maybeSingle();
+        if (error || !data) return;
+        const s = JSON.stringify(data.value);
+        if (window.__cloudValue && s !== window.__cloudValue) location.reload();
+      } catch (e) {}
+    }, 20000);
   };
 
   /* 上传照片：文件进 storage，记录进 photos 表，返回公开地址 */

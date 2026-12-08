@@ -534,4 +534,5 @@ document.addEventListener("DOMContentLoaded", async () => {
   initCoupleAvatars();
   initWalkTransition();
   applyTexts();
+  if (window.startCloudSync) window.startCloudSync();
 });
