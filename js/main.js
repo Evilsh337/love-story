@@ -320,23 +320,79 @@ function setWalkerAvatar(sel, src, name) {
 function startWalk(href, label) {
   const old = $("#walk-overlay");
   if (old) old.remove();
+  const meName = (SITE_CONFIG.names && SITE_CONFIG.names.me) || "";
+  const youName = (SITE_CONFIG.names && SITE_CONFIG.names.you) || "";
+  const meAva = (SITE_CONFIG.avatars && SITE_CONFIG.avatars.me) || "";
+  const youAva = (SITE_CONFIG.avatars && SITE_CONFIG.avatars.you) || "";
   const overlay = document.createElement("div");
   overlay.id = "walk-overlay";
   overlay.innerHTML =
     '<div class="walk-scene">' +
-      '<div class="walk-ground"></div>' +
-      '<div class="walk-pair">' +
-        '<div class="walker" id="walker-me"></div>' +
-        '<div class="walker" id="walker-you"></div>' +
-      '</div>' +
-      '<div class="walk-text" id="walk-text"></div>' +
+    '<svg class="walk-map" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice">' +
+    '<defs>' +
+    '<pattern id="wm-grid" width="36" height="36" patternUnits="userSpaceOnUse">' +
+    '<path d="M36 0H0V36" fill="none" stroke="rgba(184,92,69,0.10)" stroke-width="1"/></pattern>' +
+    '<linearGradient id="wm-sky" x1="0" y1="0" x2="0" y2="1">' +
+    '<stop offset="0" stop-color="#FBF4E8"/><stop offset="1" stop-color="#F0E0C6"/></linearGradient>' +
+    '<clipPath id="wm-head"><circle r="30"/></clipPath>' +
+    '</defs>' +
+    '<rect width="1200" height="800" fill="url(#wm-sky)"/>' +
+    '<rect width="1200" height="800" fill="url(#wm-grid)"/>' +
+    '<path d="M0 540 Q 160 400 330 480 T 660 470 T 980 490 T 1250 440 L1250 820 L0 820 Z" fill="rgba(138,155,126,0.22)"/>' +
+    '<path d="M0 620 Q 220 520 440 570 T 820 570 T 1200 530 L1250 820 L0 820 Z" fill="rgba(138,155,126,0.32)"/>' +
+    '<circle cx="1030" cy="140" r="48" fill="rgba(217,168,108,0.55)"/>' +
+    '<g transform="translate(220,560)"><rect x="-6" y="10" width="12" height="60" fill="#8A6B4E" rx="4"/><circle cy="-20" r="46" fill="#9FB08E"/><circle cx="-26" cy="-6" r="30" fill="#8FA17E"/><circle cx="26" cy="-6" r="30" fill="#8FA17E"/></g>' +
+    '<g transform="translate(770,570)"><rect x="-50" y="-6" width="100" height="66" fill="#EFD8B8" rx="6"/><path d="M-62 -6 L0 -62 L62 -6 Z" fill="#C0644A"/><rect x="-12" y="18" width="24" height="42" fill="#A85F3E" rx="3"/></g>' +
+    '<g transform="translate(1090,460)"><circle r="62" fill="none" stroke="#C0644A" stroke-width="5"/><g stroke="#C0644A" stroke-width="3"><line x1="0" y1="-62" x2="0" y2="62"/><line x1="-62" y1="0" x2="62" y2="0"/><line x1="-44" y1="-44" x2="44" y2="44"/><line x1="-44" y1="44" x2="44" y2="-44"/></g><circle r="10" fill="#C0644A"/></g>' +
+    '<path id="walk-path" d="M-60 700 C 160 690, 240 730, 380 690 S 560 600, 700 640 S 900 710, 1060 650 S 1180 590, 1260 630" fill="none" stroke="rgba(184,92,69,0.5)" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 22"/>' +
+    '<g id="walk-chars"></g>' +
+    '<g transform="translate(1140,600)"><line x1="0" y1="0" x2="0" y2="-74" stroke="#8A6B4E" stroke-width="5"/><path d="M0 -74 L46 -58 L0 -44 Z" fill="#C0644A"/></g>' +
+    '</svg>' +
+    '<div class="walk-bubble">牵着你的手，一起出发啦 ✿</div>' +
+    '<div class="walk-dest">前往「<span id="walk-dest-label"></span>」</div>' +
     '</div>';
   document.body.appendChild(overlay);
-  setWalkerAvatar("#walker-me", SITE_CONFIG.avatars.me, SITE_CONFIG.names.me);
-  setWalkerAvatar("#walker-you", SITE_CONFIG.avatars.you, SITE_CONFIG.names.you);
-  $("#walk-text").textContent = "和 " + SITE_CONFIG.names.you + " 一起出发，去「" + label + "」…";
-  requestAnimationFrame(() => overlay.classList.add("active"));
-  setTimeout(() => { location.href = href; }, 1800);
+  const dl = document.getElementById("walk-dest-label");
+  if (dl) dl.textContent = label;
+
+  function walkerSVG(ava, init, color) {
+    var head = ava
+      ? '<image href="' + ava + '" x="-30" y="-30" width="60" height="60" clip-path="url(#wm-head)" preserveAspectRatio="xMidYMid slice"/>'
+      : '<circle r="30" fill="#F5D5B8"/><text x="0" y="11" text-anchor="middle" font-size="30" font-weight="700" fill="#9E4A36">' + init + "</text>";
+    return '<g class="svg-walker">' + head +
+      '<rect x="-16" y="26" width="32" height="30" rx="14" fill="' + color + '"/>' +
+      '<rect class="leg l1" x="-13" y="52" width="9" height="20" rx="4" fill="#8A6B4E"/>' +
+      '<rect class="leg l2" x="4" y="52" width="9" height="20" rx="4" fill="#8A6B4E"/>' +
+      '</g>';
+  }
+  const charsEl = document.getElementById("walk-chars");
+  charsEl.innerHTML =
+    walkerSVG(meAva, meName ? meName.charAt(0) : "我", "#9FB08E") +
+    walkerSVG(youAva, youName ? youName.charAt(0) : "你", "#D98A5B");
+
+  const path = document.getElementById("walk-path");
+  const len = path.getTotalLength();
+  const walkers = charsEl.querySelectorAll(".svg-walker");
+  let navigated = false;
+  function go() { if (!navigated) { navigated = true; location.href = href; } }
+  const startT = performance.now();
+  function frame(now) {
+    const t = Math.min(1, (now - startT) / 2000);
+    const p = path.getPointAtLength(len * t);
+    const elapsed = now - startT;
+    walkers.forEach(function (w, i) {
+      const off = i === 0 ? -22 : 22;
+      const bob = Math.sin(elapsed / 85 + i * 1.7) * 5;
+      w.setAttribute("transform", "translate(" + (p.x + off) + "," + (p.y - 92 + bob) + ")");
+    });
+    if (t < 1) requestAnimationFrame(frame);
+    else setTimeout(go, 450);
+  }
+  requestAnimationFrame(function () {
+    overlay.classList.add("active");
+    requestAnimationFrame(frame);
+  });
+  setTimeout(go, 3400);
 }
 
 function initWalkTransition() {
