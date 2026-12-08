@@ -491,6 +491,32 @@ function initMap() {
   select(0);
 }
 
+/* ---------- 通用可编辑文本：元素带 data-text="配置路径" 即可被编辑器修改 ---------- */
+function getCfg(path) {
+  const parts = String(path).replace(/\[(\d+)\]/g, ".$1").split(".");
+  let o = SITE_CONFIG;
+  for (const k of parts) {
+    if (o == null) return undefined;
+    o = o[k];
+  }
+  return o;
+}
+
+function applyTexts() {
+  document.querySelectorAll("[data-text]").forEach((el) => {
+    let val = getCfg(el.getAttribute("data-text"));
+    if (val == null || String(val) === "") return;
+    val = String(val);
+    if (el.hasAttribute("data-text-names")) {
+      val = val.split("{names}").join(SITE_CONFIG.names.me + " & " + SITE_CONFIG.names.you);
+    }
+    if (el.hasAttribute("data-text-date")) {
+      val = val.split("{date}").join(SITE_CONFIG.startDate);
+    }
+    el.textContent = val;
+  });
+}
+
 /* ---------- 启动 ---------- */
 document.addEventListener("DOMContentLoaded", async () => {
   if (window.__supabaseReady) { try { await window.__supabaseReady; } catch (e) {} }
@@ -507,4 +533,5 @@ document.addEventListener("DOMContentLoaded", async () => {
   initCandles();
   initCoupleAvatars();
   initWalkTransition();
+  applyTexts();
 });

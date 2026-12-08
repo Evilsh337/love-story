@@ -100,4 +100,21 @@ const SITE_CONFIG = {
   hallway: {
     rooms: ["国庆出发", "旅途", "风景", "归途"],
   },
+
+  /* ---------- 页面可编辑文字（右下角 ✏️ 可改） ---------- */
+  texts: {
+    home: {
+      takeoff: "一起出发",
+      together: "我们在一起",
+      corner: "我们的角落",
+      avatarHint: "👆 点一下头像，一起出发去看我们的时间线",
+    },
+    timeline: { title: "关于我们", sub: "把我们的故事，一点一点写进时光里" },
+    map: { title: "回忆地图", sub: "点一点地图上的标记，重温我们的回忆 📍" },
+    album: { title: "我们的相册", sub: "每一个瞬间，都值得被珍藏" },
+    letter: { title: "写给你的情书", sub: "点一下信封，拆开这封信 💌" },
+    diary: { title: "恋爱日记", sub: "记录我们平凡又闪亮的日子" },
+    wishes: { title: "想和你一起做的事", sub: "每完成一件，就点亮一颗心 ⭐" },
+    candles: { title: "点蜡烛许愿", sub: "点一下蜡烛就亮起来，为我们许个愿 🕯️" },
+  },
 };

@@ -32,16 +32,26 @@
       { key: "slogan", label: "首页宣言" },
       { key: "names.me", label: "你的昵称" },
       { key: "names.you", label: "对方昵称" },
-      { key: "startDate", label: "在一起的日子", placeholder: "2026-07-24" }
+      { key: "startDate", label: "在一起的日子", placeholder: "2026-07-24" },
+      { key: "texts.home.takeoff", label: "小标题：一起出发" },
+      { key: "texts.home.together", label: "小标题：我们在一起" },
+      { key: "texts.home.corner", label: "小标题：我们的角落" },
+      { key: "texts.home.avatarHint", label: "头像下方提示" }
     ] },
-    "timeline.html": { title: "编辑时间线", lists: [
+    "timeline.html": { title: "编辑时间线", fields: [
+      { key: "texts.timeline.title", label: "页面标题" },
+      { key: "texts.timeline.sub", label: "页面副标题" }
+    ], lists: [
       { key: "timeline", label: "时间线节点", empty: { date: "", title: "", text: "" }, fields: [
         { key: "date", label: "日期", placeholder: "2026-05-07（可空）" },
         { key: "title", label: "标题" },
         { key: "text", label: "描述", type: "textarea" }
       ] }
     ] },
-    "map.html": { title: "编辑回忆地图", lists: [
+    "map.html": { title: "编辑回忆地图", fields: [
+      { key: "texts.map.title", label: "页面标题" },
+      { key: "texts.map.sub", label: "页面副标题" }
+    ], lists: [
       { key: "mapPlaces", label: "地点", empty: { name: "", emoji: "💕", text: "", x: 50, y: 50, img: "" }, fields: [
         { key: "name", label: "名字" },
         { key: "emoji", label: "图标", placeholder: "💕" },
@@ -51,15 +61,23 @@
         { key: "y", label: "纵向位置(0-100)", type: "number" }
       ] }
     ] },
-    "album.html": { title: "编辑相册", photos: true },
+    "album.html": { title: "编辑相册", fields: [
+      { key: "texts.album.title", label: "页面标题" },
+      { key: "texts.album.sub", label: "页面副标题" }
+    ], photos: true },
     "letter.html": { title: "编辑情书", fields: [
+      { key: "texts.letter.title", label: "页面标题" },
+      { key: "texts.letter.sub", label: "页面副标题" },
       { key: "letter.to", label: "收信人" },
       { key: "letter.from", label: "落款" },
       { key: "letter.date", label: "日期" },
-      { key: "letter.title", label: "标题" },
+      { key: "letter.title", label: "信内标题" },
       { key: "letter.letter", label: "正文", type: "textarea", rows: 8 }
     ] },
-    "diary.html": { title: "编辑恋爱日记", lists: [
+    "diary.html": { title: "编辑恋爱日记", fields: [
+      { key: "texts.diary.title", label: "页面标题" },
+      { key: "texts.diary.sub", label: "页面副标题" }
+    ], lists: [
       { key: "diary", label: "日记", empty: { date: "", mood: "💗", title: "", text: "" }, fields: [
         { key: "date", label: "日期" },
         { key: "mood", label: "心情", placeholder: "💗" },
@@ -67,13 +85,19 @@
         { key: "text", label: "正文", type: "textarea" }
       ] }
     ] },
-    "wishes.html": { title: "编辑愿望清单", lists: [
+    "wishes.html": { title: "编辑愿望清单", fields: [
+      { key: "texts.wishes.title", label: "页面标题" },
+      { key: "texts.wishes.sub", label: "页面副标题" }
+    ], lists: [
       { key: "wishes", label: "愿望", empty: { text: "", done: false }, fields: [
         { key: "text", label: "愿望" },
         { key: "done", label: "已完成", type: "checkbox" }
       ] }
     ] },
-    "candles.html": { title: "编辑蜡烛", strings: [
+    "candles.html": { title: "编辑蜡烛", fields: [
+      { key: "texts.candles.title", label: "页面标题" },
+      { key: "texts.candles.sub", label: "页面副标题" }
+    ], strings: [
       { key: "candles", label: "蜡烛愿望" }
     ] }
   };
