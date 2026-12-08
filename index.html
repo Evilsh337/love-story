@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>我们的专属小站</title>
-  <link rel="stylesheet" href="css/style.css?v=4">
-  <link rel="stylesheet" href="css/pages.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/pages.css?v=5">
 </head>
 <body>
   <div class="hearts-bg"></div>
@@ -38,6 +38,10 @@
         <div class="avatar" id="avatar-you">你</div>
       </div>
       <div class="avatar-hint">👆 点一下头像，一起出发去看我们的时间线</div>
+      <div class="avatar-edit">
+        <label>📷 换我头像<input type="file" id="up-me" accept="image/*" hidden></label>
+        <label>📷 换TA头像<input type="file" id="up-you" accept="image/*" hidden></label>
+      </div>
       <p class="slogan">遇见你，是这一生最美好的意外。</p>
     </section>
 
@@ -85,7 +89,7 @@
   <script src="js/supabase-sdk.js"></script>
   <script src="js/supabase.js?v=3"></script>
   <script src="js/main.js?v=3"></script>
-  <script src="js/home.js?v=2"></script>
+  <script src="js/home.js?v=3"></script>
   <script src="js/editor.js?v=3"></script>
 </body>
 </html>
