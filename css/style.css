@@ -103,3 +103,32 @@ body {
   .nav-links.open { display: flex; }
   .nav-links a { border-radius: 10px; }
 }
+
+
+/* ============================================================
+   视频风格强化 · 蓝红格纹布料 + 手写字体
+   ============================================================ */
+:root {
+  --accent: #C85A5A;
+  --accent-deep: #A84545;
+  --ink-soft: #8E6E61;
+  --blue: #A0C8DD;
+  --pink: #F8C8D1;
+  --yellow: #F5E4C2;
+  --green: #A4C49D;
+  --font-display: "STXingkai", "华文行楷", "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+}
+body {
+  background-color: #F5E6D3;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(160,200,221,0.50) 0 2px, transparent 2px 46px),
+    repeating-linear-gradient(0deg, rgba(160,200,221,0.50) 0 2px, transparent 2px 46px),
+    repeating-linear-gradient(90deg, rgba(200,90,90,0.26) 0 2px, transparent 2px 92px),
+    repeating-linear-gradient(0deg, rgba(200,90,90,0.26) 0 2px, transparent 2px 92px);
+}
+.nav { background: rgba(245,230,211,0.9); border-bottom: 2px dashed rgba(200,90,90,0.28); }
+.nav-logo { font-family: var(--font-display); color: var(--accent-deep); font-size: 1.35rem; }
+.nav-links a { color: var(--ink-soft); }
+.nav-links a:hover { color: var(--accent-deep); background: rgba(200,90,90,0.08); }
+.nav-links a.active { background: var(--accent); box-shadow: 0 4px 12px rgba(200,90,90,0.3); }
+.page-head h1, .section-title, .hero .names { font-family: var(--font-display); }
