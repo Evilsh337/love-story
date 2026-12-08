@@ -141,7 +141,7 @@
         g.drawImage(img, (S - w) / 2, (S - h) / 2, w, h);
         SITE_CONFIG.avatars = SITE_CONFIG.avatars || {};
         SITE_CONFIG.avatars[who] = c.toDataURL("image/jpeg", 0.82);
-        if (window.saveSiteData) window.saveSiteData();
+        if (window.saveSiteData) window.saveSiteData(["avatars." + who]);
         refreshAvatars();
         if (hint) hint.textContent = "头像已更新 ✅ 再点一个地点一起出发吧";
       };
