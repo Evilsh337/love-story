@@ -36,7 +36,16 @@
       { key: "texts.home.takeoff", label: "小标题：一起出发" },
       { key: "texts.home.together", label: "小标题：我们在一起" },
       { key: "texts.home.corner", label: "小标题：我们的角落" },
-      { key: "texts.home.avatarHint", label: "头像下方提示" }
+      { key: "texts.home.avatarHint", label: "头像下方提示" },
+      { key: "texts.home.timerSub", label: "计时说明（{date}=在一起日期）" },
+      { key: "texts.home.footer", label: "页脚文字（{names}=名字）" },
+      { key: "texts.home.f1", label: "卡片1：时间线" },
+      { key: "texts.home.f2", label: "卡片2：回忆地图" },
+      { key: "texts.home.f3", label: "卡片3：相册" },
+      { key: "texts.home.f4", label: "卡片4：情书" },
+      { key: "texts.home.f5", label: "卡片5：日记" },
+      { key: "texts.home.f6", label: "卡片6：愿望清单" },
+      { key: "texts.home.f7", label: "卡片7：点蜡烛" }
     ] },
     "timeline.html": { title: "编辑时间线", fields: [
       { key: "texts.timeline.title", label: "页面标题" },
