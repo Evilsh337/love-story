@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>回忆长廊 3D</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #14101c; }
+    #hud { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 10; text-align: center; pointer-events: none; }
+    #hud .t { font-family: "Noto Serif SC", "STSong", serif; font-size: 1.5rem; color: #ffe3ec; letter-spacing: 3px; text-shadow: 0 2px 12px rgba(0,0,0,.7); }
+    #hud .h { margin-top: 6px; font-size: .82rem; color: #ffc0d6; opacity: .85; }
+    #back-btn { position: fixed; right: 16px; top: 16px; z-index: 12; padding: 9px 18px; border-radius: 999px; border: none;
+      background: linear-gradient(135deg,#ff6b9d,#e84a7a); color: #fff; cursor: pointer; font-size: .85rem; box-shadow: 0 6px 18px rgba(232,74,122,.4); }
+    #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; color: #ffc0d6; z-index: 5; font-size: 1rem; }
+  </style>
+</head>
+<body>
+  <div id="loading">正在搭建 3D 长廊…</div>
+  <div id="hud">
+    <div class="t">💗 回忆长廊</div>
+    <div class="h">WASD 走路 · 鼠标拖动转视角 · 走进房间看回忆</div>
+  </div>
+  <button id="back-btn" onclick="location.href='index.html'">返回首页</button>
+  <script src="js/three.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase-sdk.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/hallway.js"></script>
+</body>
+</html>
