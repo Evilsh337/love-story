@@ -83,19 +83,21 @@
     if (hint) hint.textContent = "和 " + youName + " 一起去「" + label + "」啦…";
     if (line) { line.setAttribute("d", "M" + START.x + " " + START.y + " L" + tx + " " + ty); line.style.opacity = "0.9"; }
     avatars.forEach(function (a) { a.classList.add("walking"); });
-    var t0 = performance.now(), dur = 1200;
+    var t0 = performance.now(), dur = 1500;
     function frame(now) {
       var t = Math.min(1, (now - t0) / dur);
       var e = 1 - Math.pow(1 - t, 3);
-      var x = START.x + (tx - START.x) * e;
-      var y = START.y + (ty - START.y) * e;
-      var bob = Math.sin((now - t0) / 80) * 5;
+      var baseX = START.x + (tx - START.x) * e;
+      var baseY = START.y + (ty - START.y) * e;
+      var el = now - t0;
+      var sway = Math.sin(el / 120) * 17;            /* 左右摇摆 */
+      var bob = -Math.abs(Math.sin(el / 75)) * 8;    /* 上下颠簸 */
       avatars.forEach(function (a, i) {
-        var off = i === 0 ? -20 : 20;
-        a.setAttribute("transform", "translate(" + (x + off) + "," + (y - 42 + bob) + ")");
+        var off = i === 0 ? -22 : 22;
+        a.setAttribute("transform", "translate(" + (baseX + off + sway) + "," + (baseY - 42 + bob) + ")");
       });
       if (t < 1) requestAnimationFrame(frame);
-      else setTimeout(function () { location.href = href; }, 260);
+      else setTimeout(function () { location.href = href; }, 280);
     }
     requestAnimationFrame(frame);
   }
@@ -106,4 +108,57 @@
       go(g.getAttribute("data-href"), g.getAttribute("data-label"), parseFloat(m[1]) || 0, parseFloat(m[2]) || 0);
     });
   });
+
+  /* ---------- 头像上传 ---------- */
+  function applyAvatarTo(elId, dataUrl, name) {
+    var el = document.getElementById(elId);
+    if (!el) return;
+    el.innerHTML = dataUrl ? '<img src="' + dataUrl + '" alt="">' : (name ? name.charAt(0) : "💗");
+  }
+
+  function refreshAvatars() {
+    var c = (typeof SITE_CONFIG !== "undefined") ? SITE_CONFIG : {};
+    var a = c.avatars || {};
+    applyAvatarTo("avatar-me", a.me, meName);
+    applyAvatarTo("avatar-you", a.you, youName);
+    var box = document.getElementById("home-avatars");
+    if (box) {
+      box.innerHTML = avatarSVG(a.me || "", meName.charAt(0), "#9FB08E", -22) + avatarSVG(a.you || "", youName.charAt(0), "#D98A5B", 22);
+      avatars = svg.querySelectorAll(".home-avatar");
+    }
+  }
+
+  function readAvatar(file, who) {
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      var img = new Image();
+      img.onload = function () {
+        var S = 240, c = document.createElement("canvas");
+        c.width = S; c.height = S;
+        var g = c.getContext("2d");
+        var scale = Math.max(S / img.width, S / img.height);
+        var w = img.width * scale, h = img.height * scale;
+        g.drawImage(img, (S - w) / 2, (S - h) / 2, w, h);
+        SITE_CONFIG.avatars = SITE_CONFIG.avatars || {};
+        SITE_CONFIG.avatars[who] = c.toDataURL("image/jpeg", 0.82);
+        if (window.saveSiteData) window.saveSiteData();
+        refreshAvatars();
+        if (hint) hint.textContent = "头像已更新 ✅ 再点一个地点一起出发吧";
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  (function bindAvatarUpload() {
+    var upMe = document.getElementById("up-me");
+    var upYou = document.getElementById("up-you");
+    if (upMe) upMe.addEventListener("change", function () { if (this.files[0]) readAvatar(this.files[0], "me"); });
+    if (upYou) upYou.addEventListener("change", function () { if (this.files[0]) readAvatar(this.files[0], "you"); });
+  })();
+
+  refreshAvatars();
+  if (window.__supabaseReady && window.__supabaseReady.then) {
+    window.__supabaseReady.then(function () { refreshAvatars(); });
+  }
 })();
