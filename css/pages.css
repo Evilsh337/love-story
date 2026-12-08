@@ -116,16 +116,19 @@
 .map-detail h3 { font-family: var(--font-display); color: var(--accent-deep); margin: 4px 0; }
 .map-detail p { color: var(--ink-soft); }
 
-/* ================= 头像走路过渡 ================= */
-#walk-overlay { position: fixed; inset: 0; z-index: 500; opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+/* ================= 一起出发 · 手绘地图 ================= */
+#walk-overlay { position: fixed; inset: 0; z-index: 500; opacity: 0; pointer-events: none; transition: opacity .35s ease; }
 #walk-overlay.active { opacity: 1; pointer-events: auto; }
-.walk-scene { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(180deg, #F3E7D3 0%, #FBF4E8 55%, #F0E2CC 100%); }
-.walk-ground { position: absolute; left: 0; right: 0; bottom: 20%; height: 3px; background: rgba(62,47,40,0.18); border-radius: 3px; }
-.walk-pair { position: absolute; left: -150px; bottom: 20%; display: flex; gap: 12px; animation: walkAcross 1.6s ease-in-out forwards; }
-.walker { width: 68px; height: 68px; border-radius: 50%; background: var(--card); box-shadow: 0 8px 18px rgba(62,47,40,0.2); display: flex; align-items: center; justify-content: center; font-size: 2rem; color: var(--accent-deep); font-weight: 700; overflow: hidden; animation: walkBob .45s ease-in-out infinite; }
-.walker img { width: 100%; height: 100%; object-fit: cover; }
-.walker:nth-of-type(2) { animation-delay: .22s; }
-.walk-text { position: absolute; top: 22%; left: 50%; transform: translateX(-50%); font-family: var(--font-display); color: var(--accent-deep); font-size: clamp(1rem, 3vw, 1.4rem); letter-spacing: 2px; white-space: nowrap; text-align: center; width: 90%; }
+.walk-scene { position: absolute; inset: 0; overflow: hidden; background: #F3E7D3; }
+.walk-map { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.walk-bubble { position: absolute; top: 11%; left: 50%; transform: translateX(-50%) translateY(-8px); background: rgba(255,252,246,0.96); color: #9E4A36; font-family: var(--font-display); font-size: clamp(1rem, 2.6vw, 1.5rem); letter-spacing: 2px; padding: 12px 28px; border-radius: 22px; border: 2px solid rgba(184,92,69,0.25); box-shadow: 0 12px 30px rgba(62,47,40,.16); white-space: nowrap; max-width: 92vw; text-align: center; opacity: 0; animation: fadeIn .6s ease .25s forwards; }
+.walk-bubble::after { content: ""; position: absolute; bottom: -9px; left: 50%; transform: translateX(-50%); border: 9px solid transparent; border-top-color: rgba(255,252,246,0.96); }
+.walk-dest { position: absolute; top: 23%; left: 50%; transform: translateX(-50%); color: #8C7565; font-size: .9rem; letter-spacing: 1px; opacity: 0; animation: fadeIn .6s ease .85s forwards; }
+.svg-walker { transform-box: fill-box; }
+.svg-walker .leg { transform-box: fill-box; transform-origin: 50% 0%; animation: legSwing .42s ease-in-out infinite alternate; }
+.svg-walker .leg.l2 { animation-delay: .21s; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes legSwing { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
 
 /* ================= 动画 ================= */
 @keyframes riseIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
