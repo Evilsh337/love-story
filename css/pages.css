@@ -224,3 +224,10 @@
 .timer-sub { font-family: var(--font-display); color: var(--ink-soft); }
 .cd-title { border: 2px dashed rgba(200,90,90,0.30); }
 .section-title::before, .section-title::after { content: "~~~"; color: var(--accent); }
+
+/* ===== 修复翻牌卡片 ===== */
+.flip-front, .flip-back { position: absolute; inset: 0; }
+.flip-inner { position: relative; height: 240px; transform-style: preserve-3d; }
+.flip-front { transform: rotateY(0deg); }
+.flip-back { transform: rotateY(180deg); }
+.flip-card.flipped .flip-inner { transform: rotateY(180deg); }
