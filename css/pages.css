@@ -231,3 +231,15 @@
 .flip-front { transform: rotateY(0deg); }
 .flip-back { transform: rotateY(180deg); }
 .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+
+
+/* ===== 地图地点图片 ===== */
+.map-pin.has-img { background-size: cover; background-position: center; border-color: #fff; box-shadow: 0 6px 16px rgba(58,47,42,0.25); }
+.map-pin.has-img .map-pin-emoji { display: none; }
+.map-detail-img { max-width: 100%; max-height: 340px; border-radius: 10px; margin: 0 auto 10px; display: block; cursor: zoom-in; box-shadow: 0 8px 24px rgba(58,47,42,0.18); }
+/* ===== 编辑器图片上传 ===== */
+.ed-photo-up { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ed-photo-preview { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(58,47,42,0.15); }
+/* ===== 大图查看遮罩 ===== */
+#img-lightbox { position: fixed; inset: 0; z-index: 900; background: rgba(20,14,10,0.88); display: flex; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; animation: fadeIn .25s ease; }
+#img-lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
