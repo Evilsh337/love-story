@@ -31,8 +31,8 @@
 
     /* ---------- 渲染基础 ---------- */
     var scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x14101c);
-    scene.fog = new THREE.Fog(0x14101c, 20, 85);
+    scene.background = new THREE.Color(0xF3E7D3);
+    scene.fog = new THREE.Fog(0xF3E7D3, 22, 90);
 
     var camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 250);
 
@@ -47,16 +47,16 @@
     document.body.appendChild(renderer.domElement);
 
     /* ---------- 灯光 ---------- */
-    scene.add(new THREE.AmbientLight(0xffe6f0, 0.5));
-    scene.add(new THREE.HemisphereLight(0xffd6e6, 0x2a1a26, 0.55));
+    scene.add(new THREE.AmbientLight(0xFFF3E0, 0.75));
+    scene.add(new THREE.HemisphereLight(0xFFE9D6, 0x8A7466, 0.6));
 
     /* ---------- 材质 ---------- */
-    var wallMat = new THREE.MeshStandardMaterial({ color: 0x3a2c3e, roughness: 0.95, metalness: 0.0 });
-    var wallMat2 = new THREE.MeshStandardMaterial({ color: 0x4a3650, roughness: 0.95, metalness: 0.0 });
-    var floorMat = new THREE.MeshStandardMaterial({ color: 0x2a2030, roughness: 1.0, metalness: 0.0 });
-    var ceilMat = new THREE.MeshStandardMaterial({ color: 0x241a2a, roughness: 1.0, metalness: 0.0 });
-    var frameMat = new THREE.MeshStandardMaterial({ color: 0xf7c59f, roughness: 0.4, metalness: 0.3, emissive: 0x2a1a10 });
-    var doorMat = new THREE.MeshStandardMaterial({ color: 0xff8fab, emissive: 0x5a1a30, roughness: 0.6, metalness: 0.1 });
+    var wallMat = new THREE.MeshStandardMaterial({ color: 0xE8D6BC, roughness: 0.95, metalness: 0.0 });
+    var wallMat2 = new THREE.MeshStandardMaterial({ color: 0xDFCBAE, roughness: 0.95, metalness: 0.0 });
+    var floorMat = new THREE.MeshStandardMaterial({ color: 0xC9AE8F, roughness: 1.0, metalness: 0.0 });
+    var ceilMat = new THREE.MeshStandardMaterial({ color: 0xEADCC6, roughness: 1.0, metalness: 0.0 });
+    var frameMat = new THREE.MeshStandardMaterial({ color: 0xB85C45, roughness: 0.5, metalness: 0.2, emissive: 0x2a1208 });
+    var doorMat = new THREE.MeshStandardMaterial({ color: 0xD98A5B, emissive: 0x4a2010, roughness: 0.6, metalness: 0.1 });
 
     /* ---------- 地面 / 天花板 ---------- */
     function addFloor(x0, x1, z0, z1, y) {
