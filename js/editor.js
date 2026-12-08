@@ -42,9 +42,10 @@
       ] }
     ] },
     "map.html": { title: "编辑回忆地图", lists: [
-      { key: "mapPlaces", label: "地点", empty: { name: "", emoji: "💕", text: "", x: 50, y: 50 }, fields: [
+      { key: "mapPlaces", label: "地点", empty: { name: "", emoji: "💕", text: "", x: 50, y: 50, img: "" }, fields: [
         { key: "name", label: "名字" },
         { key: "emoji", label: "图标", placeholder: "💕" },
+        { key: "img", label: "地点图片（可上传，点标记可看）", type: "photo" },
         { key: "text", label: "回忆", type: "textarea" },
         { key: "x", label: "横向位置(0-100)", type: "number" },
         { key: "y", label: "纵向位置(0-100)", type: "number" }
@@ -124,6 +125,14 @@
   function fieldHTML(f, bindPath, val) {
     var attrs = 'data-bind="' + esc(bindPath) + '"';
     var html;
+    if (f.type === "photo") {
+      return '<div class="ed-row"><label>' + esc(f.label) + "</label>" +
+        '<div class="ed-photo-up">' +
+        '<input type="file" accept="image/*" data-photo="' + esc(bindPath) + '" hidden>' +
+        '<button type="button" class="ed-add" data-photo-btn="1">' + (val ? "换图片" : "上传图片") + "</button>" +
+        (val ? '<img src="' + esc(val) + '" class="ed-photo-preview">' : "") +
+        "</div></div>";
+    }
     if (f.type === "textarea") {
       html = "<textarea " + attrs + (f.placeholder ? ' placeholder="' + esc(f.placeholder) + '"' : "") +
         (f.rows ? ' rows="' + f.rows + '"' : "") + ">" + esc(val) + "</textarea>";
@@ -242,6 +251,7 @@
     document.body.appendChild(ov);
 
     if (schema.photos) { renderPhotos(); bindPhotos(); }
+    bindPhotoFields(ov);
 
     $("#ed-cancel").onclick = function () { ov.remove(); };
     ov.addEventListener("click", function (e) { if (e.target === ov) ov.remove(); });
@@ -274,6 +284,31 @@
     var ov = $("#editor-overlay");
     if (ov) ov.remove();
     openEditor(schema);
+  }
+
+  function bindPhotoFields(ov) {
+    ov.querySelectorAll(".ed-photo-up").forEach(function (box) {
+      var inp = box.querySelector("input[type=file]");
+      var btn = box.querySelector("button");
+      if (!inp || !btn) return;
+      var path = inp.getAttribute("data-photo");
+      btn.onclick = function () { inp.click(); };
+      inp.onchange = async function () {
+        if (!inp.files || !inp.files[0]) return;
+        btn.textContent = "上传中…";
+        var res = await window.uploadImage(inp.files[0]);
+        if (res && res.url) {
+          setPath(SITE_CONFIG, path, res.url);
+          var preview = box.querySelector(".ed-photo-preview");
+          if (!preview) { preview = document.createElement("img"); preview.className = "ed-photo-preview"; box.appendChild(preview); }
+          preview.src = res.url;
+          btn.textContent = "换图片";
+        } else {
+          btn.textContent = "上传失败，重试";
+          alert("上传失败：" + (res && res.error ? res.error : "未知错误"));
+        }
+      };
+    });
   }
 
   function collectForm(schema, root) {

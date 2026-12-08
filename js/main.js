@@ -446,6 +446,16 @@ function initCandles() {
 }
 
 /* ---------- 回忆地图 ---------- */
+function openLightbox(src) {
+  const old = document.getElementById("img-lightbox");
+  if (old) old.remove();
+  const box = document.createElement("div");
+  box.id = "img-lightbox";
+  box.innerHTML = '<img src="' + src + '" alt="">';
+  box.addEventListener("click", () => box.remove());
+  document.body.appendChild(box);
+}
+
 function initMap() {
   const canvas = $("#map-canvas");
   if (!canvas || !SITE_CONFIG.mapPlaces) return;
@@ -455,9 +465,13 @@ function initMap() {
     const place = SITE_CONFIG.mapPlaces[i];
     if (detail && place) {
       detail.innerHTML =
-        '<div class="pin-emoji">' + place.emoji + "</div>" +
+        (place.img
+          ? '<img class="map-detail-img" src="' + place.img + '" alt="">'
+          : '<div class="pin-emoji">' + place.emoji + "</div>") +
         "<h3>" + place.name + "</h3>" +
         "<p>" + place.text + "</p>";
+      const di = detail.querySelector(".map-detail-img");
+      if (di) di.onclick = () => openLightbox(place.img);
     }
   }
   SITE_CONFIG.mapPlaces.forEach((place, i) => {
@@ -465,7 +479,13 @@ function initMap() {
     pin.className = "map-pin";
     pin.style.left = place.x + "%";
     pin.style.top = place.y + "%";
-    pin.textContent = place.emoji;
+    if (place.img) {
+      pin.classList.add("has-img");
+      pin.style.backgroundImage = "url('" + place.img + "')";
+      pin.innerHTML = "<span class='map-pin-emoji'>" + place.emoji + "</span>";
+    } else {
+      pin.textContent = place.emoji;
+    }
     pin.title = place.name;
     pin.addEventListener("click", () => select(i));
     canvas.appendChild(pin);

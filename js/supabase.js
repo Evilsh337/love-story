@@ -77,4 +77,17 @@
       return error ? (error.message || String(error)) : null;
     } catch (e) { return String(e); }
   };
+
+  /* 上传单张图片到存储（不写相册表），返回公开地址。用于地图地点封面等 */
+  window.uploadImage = async function (file) {
+    if (!client) return { error: "Supabase 未初始化" };
+    try {
+      const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+      const path = "img-" + Date.now() + "-" + Math.random().toString(36).slice(2) + "." + ext;
+      const up = await client.storage.from("photos").upload(path, file, { upsert: false });
+      if (up.error) return { error: up.error.message || String(up.error) };
+      const pub = client.storage.from("photos").getPublicUrl(path);
+      return { url: pub.data.publicUrl };
+    } catch (e) { return { error: String(e) }; }
+  };
 })();
