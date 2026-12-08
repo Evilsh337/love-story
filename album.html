@@ -5,7 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>我们的相册</title>
   <link rel="stylesheet" href="css/style.css?v=4">
-  <link rel="stylesheet" href="css/pages.css?v=4">
+  <link rel="stylesheet" href="css/pages.css?v=9">
+  <style>
+    /* 翻牌修复：正反面绝对定位（内联，确保不受外部缓存影响） */
+    .flip-front, .flip-back { position: absolute !important; inset: 0; }
+    .flip-inner { position: relative; height: 240px; transform-style: preserve-3d; }
+    .flip-front { transform: rotateY(0deg); }
+    .flip-back { transform: rotateY(180deg); }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+  </style>
 </head>
 <body>
   <div class="hearts-bg"></div>
