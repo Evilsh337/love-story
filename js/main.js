@@ -182,25 +182,21 @@ function initTimeline() {
   });
 }
 
-/* ---------- 相册（翻合照：点击翻面看回忆） ---------- */
+/* ---------- 相册（点击放大看照片） ---------- */
 function initAlbum() {
   const wrap = $("#album");
   if (!wrap || !SITE_CONFIG.album) return;
   wrap.innerHTML = "";
   SITE_CONFIG.album.forEach((item) => {
     const card = document.createElement("div");
-    card.className = "flip-card";
+    card.className = "album-item";
     card.innerHTML =
-      '<div class="flip-inner">' +
-        '<div class="flip-front">' +
-          (item.src
-            ? '<img src="' + item.src + '" alt="' + item.text + '" loading="lazy">'
-            : '<div class="ph-ph">💗</div>') +
-        "</div>" +
-        '<div class="flip-back"><span class="flip-back-emoji">💗</span><p>' + item.text + "</p></div>" +
+      '<div class="album-photo">' +
+        (item.src ? '<img src="' + item.src + '" alt="" loading="lazy">' : '<div class="ph-ph">💗</div>') +
       "</div>" +
-      '<div class="flip-hint">点我翻面</div>';
-    card.addEventListener("click", () => card.classList.toggle("flipped"));
+      (item.text ? '<p class="album-cap">' + item.text + "</p>" : "") +
+      '<div class="flip-hint">点我查看</div>';
+    card.addEventListener("click", () => openLightbox(item.src, item.text));
     wrap.appendChild(card);
   });
 }
@@ -446,12 +442,14 @@ function initCandles() {
 }
 
 /* ---------- 回忆地图 ---------- */
-function openLightbox(src) {
+function openLightbox(src, caption) {
+  if (!src) return;
   const old = document.getElementById("img-lightbox");
   if (old) old.remove();
   const box = document.createElement("div");
   box.id = "img-lightbox";
-  box.innerHTML = '<img src="' + src + '" alt="">';
+  box.innerHTML = '<div class="lightbox-inner"><img src="' + src + '" alt="">' +
+    (caption ? '<div class="lightbox-cap">' + caption + "</div>" : "") + "</div>";
   box.addEventListener("click", () => box.remove());
   document.body.appendChild(box);
 }
